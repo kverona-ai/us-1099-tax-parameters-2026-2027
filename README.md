@@ -1,10 +1,16 @@
 # US 1099 & Self-Employment Tax Parameters Dataset & Verifier (2026–2027 IRS / SSA)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25655740.svg)](https://doi.org/10.5281/zenodo.25655740)
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e.svg)](https://huggingface.co/datasets/willzero200/us-1099-tax-parameters-2026-2027)
 [![IRS Tax Years](https://img.shields.io/badge/IRS%20Tax%20Years-2026%20%26%202027-0d9f6e.svg)](./data/irs-2026-2027-parameters.json)
 [![Node Tests](https://img.shields.io/badge/Dependencies-Zero-blue.svg)](./package.json)
 
 Open, primary-source **2026 & 2027 US 1099 independent contractor tax parameters** (`JSON` + `CSV`) and a **zero-dependency ES module verification engine** built and maintained by **[1099Stub.com](https://1099stub.com/)** (operated by **kverona LLC**).
+
+- **CERN / Zenodo Permanent Archival DOI:** https://doi.org/10.5281/zenodo.25655740
+- **Hugging Face Dataset Mirror:** https://huggingface.co/datasets/willzero200/us-1099-tax-parameters-2026-2027
+- **Engineering Deep Dive (DEV Community):** https://dev.to/eliowang/2026-us-1099-tax-rules-in-code-schedule-1-a-no-tax-on-tips-2000-1099-nec-0725076-split-2845
 
 Use this repository to audit, benchmark, or embed exact 2026 & 2027 US self-employment calculations—including four major 2026 tax-season rule shifts that most legacy online calculators still get wrong:
 
