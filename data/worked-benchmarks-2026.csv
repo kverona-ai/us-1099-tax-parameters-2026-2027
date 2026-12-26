@@ -1,0 +1,9 @@
+scenario_id,tax_year,filing_status,state,gross_1099_usd,qualified_tips_usd,expenses_usd,miles_h1_2026,miles_h2_2026,w2_wages_usd,schedule_c_net_profit_usd,schedule_se_tax_usd,schedule_1a_tip_deduction_usd,federal_income_tax_usd,federal_tax_saved_by_tips_usd,total_federal_tax_usd,quarterly_1040_es_usd,notes
+freelancer_60k_tx,2026,single,TX,60000,0,0,0,0,0,60000.00,8477.73,0.00,3559.47,0.00,12037.20,3009.30,"Baseline 2026 Single TX freelancer (20% QBI applied)"
+freelancer_100k_tx,2026,single,TX,100000,0,0,0,0,0,100000.00,14129.55,0.00,8235.00,0.00,22364.55,5591.14,"Six-figure 2026 Single TX contractor"
+doordash_tips_45k_tx,2026,single,TX,45000,18500,1800,7000,8000,0,32045.00,4527.81,18500.00,0.00,1094.49,4527.81,1131.95,"TTOC 804 DoorDash; Schedule 1-A cuts Fed income tax to $0; 15.3% SE tax ($4,527.81) still owed"
+uber_tips_56k_tx,2026,single,TX,56000,11200,3000,10000,11000,0,37390.00,5283.04,11200.00,595.88,946.38,5878.92,1469.73,"TTOC 802 Uber; reflects exact Form 8995 QBI taxable ceiling sequencing after Schedule 1-A"
+doordash_plus_w2_tx,2026,single,TX,24000,10500,1200,3500,4000,52000,17222.50,2433.46,10500.00,4336.55,1260.00,6770.02,1692.50,"Combined W-2 $52k + DoorDash $24k with $10.5k qualified tips"
+high_volume_25k_cap,2026,single,TX,92000,28000,4500,12000,14000,0,68160.00,9630.70,25000.00,1887.49,2400.00,11518.19,2879.55,"Hits $25,000 IRC §224 statutory cap on $28,000 tips"
+w2_150k_plus_1099_60k,2026,single,TX,60000,0,0,0,0,150000,60000.00,5933.58,0.00,35689.05,0.00,41622.63,10405.66,"Combined W-2 + 1099 hits $184,500 OASDI cap ($34,500 room left) + triggers Form 8959 0.9% Additional Medicare ($48.69)"
+split_mileage_11k_demo,2026,single,TX,0,0,0,5000,6000,0,0.00,0.00,0.00,0.00,0.00,0.00,0.00,"5,000 H1 mi @ $0.725 ($3,625.00) + 6,000 H2 mi @ $0.76 ($4,560.00) = $8,185.00 deduction (+$210.00 H2 bump)"

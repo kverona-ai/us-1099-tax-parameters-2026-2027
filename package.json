@@ -1,0 +1,34 @@
+{
+  "name": "us-1099-tax-parameters-2026-2027",
+  "version": "1.0.0",
+  "description": "Primary-source 2026 & 2027 US IRS/SSA 1099 tax parameters (Rev. Proc. 2025-32, Rev. Proc. 2026-35, OBBBA Schedule 1-A No Tax on Tips, $2,000 1099-NEC threshold, $0.725/$0.76 split mileage) and zero-dependency JS verifier powering 1099Stub.com.",
+  "type": "module",
+  "main": "./src/tax-engine.mjs",
+  "exports": {
+    ".": "./src/tax-engine.mjs",
+    "./parameters": "./data/irs-2026-2027-parameters.json"
+  },
+  "scripts": {
+    "test": "node --test test/tax-engine.test.mjs"
+  },
+  "keywords": [
+    "1099",
+    "irs",
+    "2026-tax",
+    "2027-tax",
+    "schedule-se",
+    "schedule-1a",
+    "no-tax-on-tips",
+    "form-1099-nec",
+    "form-1040-es",
+    "mileage-rate",
+    "self-employment-tax"
+  ],
+  "homepage": "https://1099stub.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kverona-ai/us-1099-tax-parameters-2026-2027.git"
+  },
+  "author": "kverona LLC <support@1099stub.com>",
+  "license": "MIT"
+}

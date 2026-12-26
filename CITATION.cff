@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "US 1099 & Self-Employment Tax Parameters Dataset and Verification Engine (2026–2027 IRS / SSA)"
+message: "If you use this dataset or verification engine in research, tax calculators, or fintech tooling, please cite it as below."
+type: dataset
+authors:
+  - name: "1099Stub Editorial & Engineering Desk (kverona LLC)"
+    website: "https://1099stub.com/"
+repository-code: "https://github.com/kverona-ai/us-1099-tax-parameters-2026-2027"
+url: "https://1099stub.com/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-26"
+keywords:
+  - us-tax
+  - irs-2026
+  - irs-2027
+  - form-1099-nec
+  - schedule-se
+  - schedule-1a
+  - no-tax-on-tips
+  - split-mileage-rate
+  - form-1040-es
+  - form-8959
+  - section-199a-qbi

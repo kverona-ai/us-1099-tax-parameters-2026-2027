@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "published_date": "2026-12-26",
+  "publisher": "kverona LLC (https://1099stub.com/)",
+  "license": "MIT",
+  "primary_sources": [
+    "IRS Rev. Proc. 2025-32 (Tax Year 2026 Inflation Adjustments)",
+    "IRS Rev. Proc. 2026-35 (Tax Year 2027 Inflation Adjustments)",
+    "SSA Contribution and Benefit Base ($184,500 in 2026; $192,300 in 2027)",
+    "IRS Notice 2026-10 ($0.725/mile H1 2026) & IRS Announcement 2026-11 ($0.76/mile H2 2026)",
+    "One, Big, Beautiful Bill Act (OBBBA) — IRC §224 Schedule 1-A Qualified Tips Deduction & $2,000 Form 1099-NEC Threshold",
+    "IRC §7503 (Weekend/Holiday Deadline Shift: 2026 Form 1099-NEC due Monday, Feb 1, 2027)",
+    "IRS Form 8959 (0.9% Additional Medicare Tax) & Form 8995 (Section 199A QBI Deduction)"
+  ],
+  "schedule_se": {
+    "net_earnings_factor": 0.9235,
+    "oasdi_rate": 0.124,
+    "medicare_rate": 0.029,
+    "additional_medicare_rate": 0.009,
+    "filing_threshold_net_earnings": 400,
+    "above_the_line_deduction_factor": 0.5,
+    "additional_medicare_excluded_from_50pct_deduction": true,
+    "additional_medicare_thresholds": {
+      "single": 200000,
+      "mfj": 250000,
+      "hoh": 200000,
+      "mfs": 125000
+    }
+  },
+  "schedule_1a_no_tax_on_tips": {
+    "irc_section": "224",
+    "effective_tax_years": [2025, 2026, 2027, 2028],
+    "annual_max_deduction_per_return": 25000,
+    "capped_at_schedule_c_net_profit_for_1099": true,
+    "mfs_disqualified": true,
+    "magi_phaseout_thresholds": {
+      "single": 150000,
+      "hoh": 150000,
+      "mfj": 300000
+    },
+    "phaseout_reduction_per_1000_or_fraction": 100,
+    "reduces_federal_income_tax_only": true,
+    "exempt_from_schedule_se_15_3_pct": false,
+    "exempt_from_w2_fica_7_65_pct": false,
+    "sequenced_before_form_8995_qbi_ceiling": true,
+    "notable_gig_ttoc_codes": {
+      "802": "Taxi & Rideshare Drivers (Uber, Lyft, Chauffeurs)",
+      "804": "Goods Delivery People (DoorDash, Uber Eats, Instacart, Spark)"
+    }
+  },
+  "years": {
+    "2026": {
+      "authority": "IRS Rev. Proc. 2025-32 & OBBBA",
+      "oasdi_wage_base_cap": 184500,
+      "form_1099_nec_threshold": 2000,
+      "form_1099_misc_general_threshold": 2000,
+      "form_1099_misc_royalty_threshold": 10,
+      "form_1099_k_federal_threshold": { "amount": 20000, "transactions": 200 },
+      "form_1099_nec_due_date": "2027-02-01",
+      "form_1099_nec_due_date_note": "Jan 31, 2027 falls on Sunday; IRC §7503 shifts deadline to Monday, Feb 1, 2027.",
+      "standard_mileage_rates": {
+        "split_year": true,
+        "h1_jan_jun": { "rate": 0.725, "start": "2026-01-01", "end": "2026-06-30", "authority": "IRS Notice 2026-10" },
+        "h2_jul_dec": { "rate": 0.76, "start": "2026-07-01", "end": "2026-12-31", "authority": "IRS Announcement 2026-11" }
+      },
+      "standard_deduction": { "single": 16100, "mfj": 32200, "hoh": 24150, "mfs": 16100 },
+      "qbi_full_threshold": { "single": 201750, "mfj": 403500, "hoh": 201750, "mfs": 201775 },
+      "qbi_phaseout_span": { "single": 75000, "mfj": 150000, "hoh": 75000, "mfs": 75000 },
+      "solo_401k_employee_deferral_limit": 24500,
+      "form_1040_es_due_dates": [
+        { "quarter": "Q1", "due": "2026-04-15", "window": "2026-01-01..2026-03-31" },
+        { "quarter": "Q2", "due": "2026-06-15", "window": "2026-04-01..2026-05-31" },
+        { "quarter": "Q3", "due": "2026-09-15", "window": "2026-06-01..2026-08-31" },
+        { "quarter": "Q4", "due": "2027-01-15", "window": "2026-09-01..2026-12-31" }
+      ],
+      "federal_brackets": {
+        "single": [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [null, 0.37]],
+        "mfj": [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [null, 0.37]],
+        "hoh": [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [null, 0.37]],
+        "mfs": [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [null, 0.37]]
+      }
+    },
+    "2027": {
+      "authority": "IRS Rev. Proc. 2026-35",
+      "oasdi_wage_base_cap": 192300,
+      "form_1099_nec_threshold": 2000,
+      "form_1099_nec_threshold_note": "Inflation-indexed from $2,000 baseline beginning tax year 2027.",
+      "form_1099_nec_due_date": "2028-01-31",
+      "standard_mileage_rates": {
+        "split_year": false,
+        "planning_baseline": 0.76
+      },
+      "standard_deduction": { "single": 16600, "mfj": 33200, "hoh": 24925, "mfs": 16600 },
+      "qbi_full_threshold": { "single": 208300, "mfj": 416600, "hoh": 208300, "mfs": 208300 },
+      "qbi_phaseout_span": { "single": 75000, "mfj": 150000, "hoh": 75000, "mfs": 75000 },
+      "solo_401k_employee_deferral_limit": 25500,
+      "form_1040_es_due_dates": [
+        { "quarter": "Q1", "due": "2027-04-15", "window": "2027-01-01..2027-03-31" },
+        { "quarter": "Q2", "due": "2027-06-15", "window": "2027-04-01..2027-05-31" },
+        { "quarter": "Q3", "due": "2027-09-15", "window": "2027-06-01..2027-08-31" },
+        { "quarter": "Q4", "due": "2028-01-18", "window": "2027-09-01..2027-12-31" }
+      ],
+      "federal_brackets": {
+        "single": [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [null, 0.37]],
+        "mfj": [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [null, 0.37]],
+        "hoh": [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661375, 0.35], [null, 0.37]],
+        "mfs": [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264575, 0.32], [396825, 0.35], [null, 0.37]]
+      }
+    }
+  }
+}
