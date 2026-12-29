@@ -16,7 +16,7 @@ Use this repository to audit, benchmark, or embed exact 2026 & 2027 US self-empl
 
 1. **2026 IRS Schedule 1-A "No Tax on Tips" (`IRC §224`) + Form 8995 QBI Sequencing:** Enforces the `$25,000` annual cap, Schedule C net-profit cap, `$150k`/`$300k` MAGI phase-out, Married Filing Separately disqualification, **exact Form 8995 QBI taxable-income ceiling interaction**, and explicitly separates **15.3% Schedule SE tax** (still owed on 100% of tips!) from federal income tax savings.
 2. **2026 `$2,000` Form 1099-NEC / 1099-MISC Threshold & IRC §7503 Deadline Shift:** Models the jump from `$600` (2025) to **`$2,000`** (2026), the Sunday shift to **Monday, February 1, 2027**, credit-card/TPSO Form 1099-K exclusions, corporate exemptions (excluding legal/medical), 24% backup withholding (`$1+`), and the unchanged **`$400` Schedule SE filing trigger**.
-3. **2026 Mid-Year Split IRS Standard Mileage Rate:** Separates Jan 1–Jun 30, 2026 (**`$0.725/mile`**, IRS Notice 2026-10) from Jul 1–Dec 31, 2026 (**`$0.76/mile`**, IRS Announcement 2026-11), with duplicate-trip and personal-row filtering.
+3. **2026 Mid-Year Split & Official 2027 IRS Standard Mileage Rates:** Separates Jan 1–Jun 30, 2026 (**`$0.725/mile`**, IRS Notice 2026-10) from Jul 1–Dec 31, 2026 (**`$0.76/mile`**, IRS Announcement 2026-11), and includes the newly announced **2027 official rate of `$0.765/mile`** (**IRS IR-2026-155 / Notice 2027-2**, effective Jan 1, 2027; `36¢/mi` depreciation, `$0.225` medical, `$0.14` charitable, `$62,200` FAVR cap).
 4. **Combined W-2 + 1099 OASDI Cap & Form 8959 Additional Medicare Exclusion:** Enforces the official SSA wage base (**`$184,500`** in 2026; **`$192,300`** in 2027) across stacked W-2 + 1099 earnings and strictly excludes the `0.9%` Form 8959 surtax from the `50%` above-the-line Schedule 1 SE deduction.
 
 ---
@@ -28,7 +28,8 @@ Every calculation verified in this repository powers the live, client-side tools
 - **2026 & 2027 1099 Tax Calculator (50 States + DC):** https://1099stub.com/1099-tax-calculator (Español: https://1099stub.com/es/calculadora-impuestos-1099)
 - **2026 No Tax on Tips Calculator (IRS Schedule 1-A):** https://1099stub.com/no-tax-on-tips-calculator
 - **2026 `$2,000` Form 1099-NEC Threshold & Missing Form Checker:** https://1099stub.com/1099-threshold-checker
-- **2026 Split-Rate Mileage Deduction Calculator (`$0.725`/`$0.76` CSV Converter):** https://1099stub.com/mileage-deduction-calculator
+- **2026 & 2027 Split-Rate Mileage Deduction Calculator (`$0.725`/`$0.76` & `$0.765` CSV Converter):** https://1099stub.com/mileage-deduction-calculator
+- **2026 & 2027 S-Corp vs. LLC Tax Savings Calculator (QBI + 50-State Entity Fees):** https://1099stub.com/s-corp-tax-calculator
 - **Free Self-Employed Profit & Loss (P&L) Statement Generator (PDF/CSV):** https://1099stub.com/profit-and-loss-generator
 - **Free Watermark-Free 1099 Pay Stub Generator (EN & ES):** https://1099stub.com/ · https://1099stub.com/es
 - **Gig-Driver Dedicated Calculators:** [DoorDash Tax Calculator](https://1099stub.com/doordash-tax-calculator) · [Uber & Lyft Tax Calculator](https://1099stub.com/uber-tax-calculator) · [Multi-Payer 1099-NEC Calculator](https://1099stub.com/1099-nec-tax-calculator) · [Quarterly 1040-ES & Safe Harbor Calculator](https://1099stub.com/quarterly-tax-calculator)
@@ -43,7 +44,7 @@ Every calculation verified in this repository powers the live, client-side tools
 | **Social Security (OASDI) Combined Wage Base** | **`$184,500`** | **`$192,300`** | SSA.gov Contribution & Benefit Base |
 | **Form 1099-NEC / 1099-MISC Threshold** | **`$2,000`** *(up from `$600`)* | `$2,000+` *(indexed)* | OBBBA / IRS Form 1099-NEC Instructions |
 | **Form 1099-NEC Recipient Due Date** | **Mon, Feb 1, 2027** *(IRC §7503)* | Mon, Jan 31, 2028 | IRC §7503 (Jan 31, 2027 is Sunday) |
-| **Standard Business Mileage Rate** | **`$0.725` H1 / `$0.76` H2** | `$0.76` planning baseline | IRS Notice 2026-10 & Ann. 2026-11 |
+| **Standard Business Mileage Rate** | **`$0.725` H1 / `$0.76` H2** | **`$0.765/mile`** (`36¢` depr.) | IRS Notice 2026-10, Ann. 2026-11 & **Notice 2027-2** |
 | **Schedule 1-A Qualified Tips Max Deduction** | **`$25,000`** *(Fed Income Tax only)* | **`$25,000`** *(2025–2028)* | IRC §224 / IRS Schedule 1-A |
 | **Section 199A QBI Full Threshold (Single / MFJ)** | `$201,750` / `$403,500` | `$208,300` / `$416,600` | IRS Form 8995 Instructions |
 | **Schedule SE Filing Trigger** | **`$400` net earnings** | **`$400` net earnings** | IRS Schedule SE Instructions |

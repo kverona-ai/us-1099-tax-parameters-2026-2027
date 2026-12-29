@@ -48,8 +48,9 @@ export function calculate1099Tax({
   if (!rules) throw new Error(`Unsupported tax year: ${year}`);
   const seRules = IRS_PARAMETERS.schedule_se;
 
-  const h1Rate = yrKey === '2026' ? rules.standard_mileage_rates.h1_jan_jun.rate : rules.standard_mileage_rates.planning_baseline;
-  const h2Rate = yrKey === '2026' ? rules.standard_mileage_rates.h2_jul_dec.rate : rules.standard_mileage_rates.planning_baseline;
+  const rate2027 = rules.standard_mileage_rates.business ?? rules.standard_mileage_rates.planning_baseline;
+  const h1Rate = yrKey === '2026' ? rules.standard_mileage_rates.h1_jan_jun.rate : rate2027;
+  const h2Rate = yrKey === '2026' ? rules.standard_mileage_rates.h2_jul_dec.rate : rate2027;
   const mileageDeduction = milesH1 * h1Rate + milesH2 * h2Rate;
   const totalExpenses = expenses + mileageDeduction;
   const netProfit = Math.max(0, gross - totalExpenses);

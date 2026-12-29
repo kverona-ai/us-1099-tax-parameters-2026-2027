@@ -110,3 +110,9 @@ test('RFC 5545 1040-ES .ics generator emits VALUE=DATE events with 2027 Q4 shift
   assert.match(ics2027, /DTEND;VALUE=DATE:20280119/);
   assert.match(ics2027, /\$3,009\.30/);
 });
+
+test('2027 tax calculation applies official IRS Notice 2027-2 ($0.765/mile) business mileage rate', () => {
+  const r = calculate1099Tax({ year: '2027', filing: 'single', gross: 50000, milesH1: 4000, milesH2: 6000 });
+  assert.equal(r.mileageDeduction, 7650.00);
+  assert.equal(r.netProfit, 42350.00);
+});
