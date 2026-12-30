@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  IRS_PARAMETERS,
   calculate1099Tax,
   calculateSchedule1ATips,
   evaluate1099Threshold,
@@ -115,4 +116,58 @@ test('2027 tax calculation applies official IRS Notice 2027-2 ($0.765/mile) busi
   const r = calculate1099Tax({ year: '2027', filing: 'single', gross: 50000, milesH1: 4000, milesH2: 6000 });
   assert.equal(r.mileageDeduction, 7650.00);
   assert.equal(r.netProfit, 42350.00);
+});
+
+test('2027 Form 1099-NEC / 1099-MISC threshold applies $2,100 per IRS Rev. Proc. 2026-35 §3.52 (not $2,000)', () => {
+  const below2027 = evaluate1099Threshold({ year: '2027', payType: 'nec', payerAmount: 2050, method: 'ach' });
+  assert.equal(below2027.threshold, 2100);
+  assert.equal(below2027.dueDate, '2028-01-31');
+  assert.equal(below2027.formRequired, false);
+  assert.equal(below2027.reason, 'below_threshold');
+
+  const exact2027 = evaluate1099Threshold({ year: '2027', payType: 'nec', payerAmount: 2100, method: 'ach' });
+  assert.equal(exact2027.threshold, 2100);
+  assert.equal(exact2027.formRequired, true);
+  assert.equal(exact2027.reason, 'meets_or_exceeds_threshold');
+
+  const miscBelow2027 = evaluate1099Threshold({ year: '2027', payType: 'misc', payerAmount: 2050, method: 'ach' });
+  assert.equal(miscBelow2027.threshold, 2100);
+  assert.equal(miscBelow2027.formRequired, false);
+
+  const royalty2027 = evaluate1099Threshold({ year: '2027', payType: 'royalty', payerAmount: 10, method: 'ach' });
+  assert.equal(royalty2027.threshold, 10);
+  assert.equal(royalty2027.formRequired, true);
+
+  const backup2027 = evaluate1099Threshold({ year: '2027', payType: 'nec', payerAmount: 350, backupWithholding: true });
+  assert.equal(backup2027.formRequired, true);
+  assert.equal(backup2027.reason, 'backup_withholding_any_amount');
+
+  // Verify 2025 ($600) and 2026 ($2,000) remain intact
+  assert.equal(evaluate1099Threshold({ year: '2025', payerAmount: 600 }).formRequired, true);
+  assert.equal(evaluate1099Threshold({ year: '2025', payerAmount: 599 }).formRequired, false);
+  assert.equal(evaluate1099Threshold({ year: '2026', payerAmount: 2000 }).formRequired, true);
+  assert.equal(evaluate1099Threshold({ year: '2026', payerAmount: 1999 }).formRequired, false);
+});
+
+test('Schedule SE Line 4a $400 trigger applies to net earnings (netProfit * 92.35%, i.e., >= $433.14 Schedule C profit)', () => {
+  const below = evaluate1099Threshold({ year: '2026', payerAmount: 420, totalAnnualNetProfit: 420 });
+  assert.equal(below.scheduleSeFilingRequired, false);
+  assert.equal(below.estimatedSeTaxOnTotalNet, 0);
+
+  const above = evaluate1099Threshold({ year: '2026', payerAmount: 434, totalAnnualNetProfit: 434 });
+  assert.equal(above.scheduleSeFilingRequired, true);
+  assert.ok(above.estimatedSeTaxOnTotalNet > 0);
+
+  const calcBelow = calculate1099Tax({ year: '2026', gross: 420 });
+  assert.equal(calcBelow.seBase, 0);
+  assert.equal(calcBelow.totalSeTax, 0);
+});
+
+test('2027 IRS Rev. Proc. 2026-35 exact brackets & QBI thresholds (HOH 35% $661,350, MFS 32% $264,550, MFS QBI $208,325)', () => {
+  const y27 = IRS_PARAMETERS.years['2027'];
+  assert.equal(y27.form_1099_nec_threshold, 2100);
+  assert.equal(y27.form_1099_misc_general_threshold, 2100);
+  assert.equal(y27.qbi_full_threshold.mfs, 208325);
+  assert.equal(y27.federal_brackets.hoh[5][0], 661350);
+  assert.equal(y27.federal_brackets.mfs[4][0], 264550);
 });

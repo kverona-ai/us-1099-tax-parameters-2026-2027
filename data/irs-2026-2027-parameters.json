@@ -1,11 +1,12 @@
 {
-  "schema_version": "1.0.2",
-  "published_date": "2026-12-29",
+  "schema_version": "1.0.3",
+  "published_date": "2026-12-30",
   "publisher": "kverona LLC (https://1099stub.com/)",
   "license": "MIT",
   "primary_sources": [
     "IRS Rev. Proc. 2025-32 (Tax Year 2026 Inflation Adjustments)",
-    "IRS Rev. Proc. 2026-35 (Tax Year 2027 Inflation Adjustments)",
+    "IRS Rev. Proc. 2026-35 (Tax Year 2027 Inflation Adjustments, incl. §3.52 $2,100 Form 1099-NEC/1099-MISC threshold & §3.28 QBI thresholds)",
+    "IRS Notice 2025-67 & Notice 2026-66 (2026 & 2027 Qualified Retirement Plan Limits)",
     "SSA Contribution and Benefit Base ($184,500 in 2026; $192,300 in 2027)",
     "IRS Notice 2026-10 ($0.725/mile H1 2026) & IRS Announcement 2026-11 ($0.76/mile H2 2026)",
     "IRS IR-2026-155 & Notice 2027-2 ($0.765/mile Business Standard Mileage effective Jan 1, 2027; 36¢ depreciation; $0.225 medical; $0.14 charitable; $62,200 FAVR cap)",
@@ -68,6 +69,9 @@
       "qbi_full_threshold": { "single": 201750, "mfj": 403500, "hoh": 201750, "mfs": 201775 },
       "qbi_phaseout_span": { "single": 75000, "mfj": 150000, "hoh": 75000, "mfs": 75000 },
       "solo_401k_employee_deferral_limit": 24500,
+      "solo_401k_total_415c_limit": 72000,
+      "solo_401k_catchup_50_plus": 8000,
+      "solo_401k_catchup_60_63": 11250,
       "form_1040_es_due_dates": [
         { "quarter": "Q1", "due": "2026-04-15", "window": "2026-01-01..2026-03-31" },
         { "quarter": "Q2", "due": "2026-06-15", "window": "2026-04-01..2026-05-31" },
@@ -84,8 +88,11 @@
     "2027": {
       "authority": "IRS Rev. Proc. 2026-35 & Notice 2027-2",
       "oasdi_wage_base_cap": 192300,
-      "form_1099_nec_threshold": 2000,
-      "form_1099_nec_threshold_note": "Inflation-indexed from $2,000 baseline beginning tax year 2027.",
+      "form_1099_nec_threshold": 2100,
+      "form_1099_misc_general_threshold": 2100,
+      "form_1099_misc_royalty_threshold": 10,
+      "form_1099_k_federal_threshold": { "amount": 20000, "transactions": 200 },
+      "form_1099_nec_threshold_note": "Inflation-adjusted to $2,100 for payments made in calendar year 2027 under IRS Rev. Proc. 2026-35 §3.52 (IRC §6041(a) / §6041A(a)).",
       "form_1099_nec_due_date": "2028-01-31",
       "standard_mileage_rates": {
         "split_year": false,
@@ -98,9 +105,13 @@
         "planning_baseline": 0.765
       },
       "standard_deduction": { "single": 16600, "mfj": 33200, "hoh": 24925, "mfs": 16600 },
-      "qbi_full_threshold": { "single": 208300, "mfj": 416600, "hoh": 208300, "mfs": 208300 },
+      "qbi_full_threshold": { "single": 208300, "mfj": 416600, "hoh": 208300, "mfs": 208325 },
       "qbi_phaseout_span": { "single": 75000, "mfj": 150000, "hoh": 75000, "mfs": 75000 },
+      "section_199a_minimum_qbi": { "min_active_qbi": 1030, "min_deduction": 415 },
       "solo_401k_employee_deferral_limit": 25500,
+      "solo_401k_total_415c_limit": 75000,
+      "solo_401k_catchup_50_plus": 8500,
+      "solo_401k_catchup_60_63": 11750,
       "form_1040_es_due_dates": [
         { "quarter": "Q1", "due": "2027-04-15", "window": "2027-01-01..2027-03-31" },
         { "quarter": "Q2", "due": "2027-06-15", "window": "2027-04-01..2027-05-31" },
@@ -110,8 +121,8 @@
       "federal_brackets": {
         "single": [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [null, 0.37]],
         "mfj": [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [null, 0.37]],
-        "hoh": [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661375, 0.35], [null, 0.37]],
-        "mfs": [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264575, 0.32], [396825, 0.35], [null, 0.37]]
+        "hoh": [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661350, 0.35], [null, 0.37]],
+        "mfs": [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [396825, 0.35], [null, 0.37]]
       }
     }
   }

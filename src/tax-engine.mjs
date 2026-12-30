@@ -55,7 +55,9 @@ export function calculate1099Tax({
   const totalExpenses = expenses + mileageDeduction;
   const netProfit = Math.max(0, gross - totalExpenses);
 
-  const seBase = netProfit >= seRules.filing_threshold_net_earnings ? netProfit * seRules.net_earnings_factor : 0;
+  // IRS Schedule SE Line 4a / IRC §1402(b)(2): $400 threshold applies to net earnings (netProfit * 92.35%)
+  const rawSeEarnings = netProfit * seRules.net_earnings_factor;
+  const seBase = rawSeEarnings >= seRules.filing_threshold_net_earnings ? rawSeEarnings : 0;
   const oasdiRoom = Math.max(0, rules.oasdi_wage_base_cap - w2Wages);
   const oasdiTax = Math.min(seBase, oasdiRoom) * seRules.oasdi_rate;
   const medTax = seBase * seRules.medicare_rate;
@@ -139,7 +141,8 @@ export function calculateSchedule1ATips({
   const totalExpenses = mode === 'w2' ? 0 : (expenses + mileageDeduction);
   const netProfit = mode === 'w2' ? gross : Math.max(0, gross - totalExpenses);
 
-  const seBase = mode === 'w2' ? 0 : (netProfit >= 400 ? netProfit * seRules.net_earnings_factor : 0);
+  const rawSeEarnings = mode === 'w2' ? 0 : netProfit * seRules.net_earnings_factor;
+  const seBase = rawSeEarnings >= seRules.filing_threshold_net_earnings ? rawSeEarnings : 0;
   const oasdiRoom = Math.max(0, rules.oasdi_wage_base_cap - w2Wages);
   const oasdi = Math.min(seBase, oasdiRoom) * seRules.oasdi_rate;
   const med = seBase * seRules.medicare_rate;
@@ -205,9 +208,9 @@ export function calculateSchedule1ATips({
 }
 
 /**
- * Evaluates 2025 ($600) vs 2026 ($2,000) Form 1099-NEC / 1099-MISC reporting rules,
- * credit-card/TPSO 1099-K exclusions, corporate exemptions, 24% backup withholding,
- * and the unchanged $400 Schedule SE filing rule.
+ * Evaluates 2025 ($600), 2026 ($2,000 OBBBA), and 2027 ($2,100 IRS Rev. Proc. 2026-35 §3.52)
+ * Form 1099-NEC / 1099-MISC reporting rules, credit-card/TPSO 1099-K exclusions,
+ * corporate exemptions, 24% backup withholding, and the $400 Schedule SE net-earnings trigger.
  */
 export function evaluate1099Threshold({
   year = '2026',
@@ -218,8 +221,19 @@ export function evaluate1099Threshold({
   entity = 'sole',
   backupWithholding = false
 } = {}) {
-  const threshold = payType === 'royalty' ? 10 : (String(year) === '2025' ? 600 : 2000);
-  const dueDate = String(year) === '2025' ? '2026-02-02' : (String(year) === '2027' ? '2028-01-31' : '2027-02-01');
+  const yrKey = String(year);
+  const yrParams = IRS_PARAMETERS.years[yrKey];
+  const seRules = IRS_PARAMETERS.schedule_se;
+  const threshold = payType === 'royalty'
+    ? (yrParams?.form_1099_misc_royalty_threshold ?? 10)
+    : (yrKey === '2025'
+      ? 600
+      : (payType === 'misc'
+        ? (yrParams?.form_1099_misc_general_threshold ?? yrParams?.form_1099_nec_threshold ?? 2000)
+        : (yrParams?.form_1099_nec_threshold ?? 2000)));
+  const dueDate = yrKey === '2025'
+    ? '2026-02-02'
+    : (yrParams?.form_1099_nec_due_date ?? (yrKey === '2027' ? '2028-01-31' : '2027-02-01'));
   let formRequired = false;
   let reason = 'below_threshold';
 
@@ -237,14 +251,17 @@ export function evaluate1099Threshold({
     reason = 'meets_or_exceeds_threshold';
   }
 
+  const netSeEarnings = totalAnnualNetProfit * seRules.net_earnings_factor;
+  const scheduleSeFilingRequired = netSeEarnings >= seRules.filing_threshold_net_earnings;
+
   return {
-    year: String(year),
+    year: yrKey,
     threshold,
     dueDate,
     formRequired,
     reason,
-    scheduleSeFilingRequired: totalAnnualNetProfit >= 400,
-    estimatedSeTaxOnTotalNet: round2(totalAnnualNetProfit >= 400 ? totalAnnualNetProfit * 0.9235 * 0.153 : 0)
+    scheduleSeFilingRequired,
+    estimatedSeTaxOnTotalNet: round2(scheduleSeFilingRequired ? netSeEarnings * (seRules.oasdi_rate + seRules.medicare_rate) : 0)
   };
 }
 

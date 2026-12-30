@@ -1,7 +1,7 @@
 {
   "name": "us-1099-tax-parameters-2026-2027",
-  "version": "1.0.2",
-  "description": "Primary-source 2026 & 2027 US IRS/SSA 1099 tax parameters (Rev. Proc. 2025-32, Rev. Proc. 2026-35, Notice 2027-2 $0.765/mi, OBBBA Schedule 1-A No Tax on Tips, $2,000 1099-NEC threshold, $0.725/$0.76 split mileage) and zero-dependency JS verifier powering 1099Stub.com.",
+  "version": "1.0.3",
+  "description": "Primary-source 2026 & 2027 US IRS/SSA 1099 tax parameters (Rev. Proc. 2025-32, Rev. Proc. 2026-35 incl. §3.52 $2,100 2027 1099-NEC threshold, Notice 2027-2 $0.765/mi, OBBBA Schedule 1-A No Tax on Tips, $0.725/$0.76 split mileage) and zero-dependency JS verifier powering 1099Stub.com.",
   "type": "module",
   "main": "./src/tax-engine.mjs",
   "exports": {

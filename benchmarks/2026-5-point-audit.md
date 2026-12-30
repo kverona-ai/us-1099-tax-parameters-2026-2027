@@ -14,7 +14,7 @@ Yet when we audited popular free calculators (`USTaxKit`, `GigTaxHQ`, `1099TaxEs
 1. **2026 Mid-Year Mileage Split**: `$0.725/mile` (Jan 1 – Jun 30, 2026) vs. `$0.76/mile` (Jul 1 – Dec 31, 2026). Using a single flat rate can misstate a full-time driver's Schedule C deduction by `$400–$900`.
 2. **W-2 + 1099 Combined Social Security Cap (`$184,500`) & Form 8959 (`0.9%`)**: Side-hustlers who already earn W-2 wages often overpay Social Security tax in simple calculators that ignore Box 3 W-2 wages, OR calculators mistakenly include the `0.9%` Additional Medicare Tax inside the `50%` Schedule 1 deduction (violating IRC §164(f)).
 3. **2026 Schedule 1-A "No Tax on Tips" (IRC §224)**: Qualified tips up to `$25,000` reduce *federal income tax*, **but do NOT waive the `15.3%` Schedule SE self-employment tax** — and they interact with QBI (Form 8995).
-4. **2026 `$2,000` Form 1099-NEC Reporting Threshold**: Clients only have to issue Form 1099-NEC at `$2,000+` for 2026 (up from `$600`), **but self-employment tax still triggers at `$400` of net Schedule C profit**.
+4. **2026 `$2,000` & 2027 `$2,100` Form 1099-NEC Reporting Threshold**: Clients only have to issue Form 1099-NEC at `$2,000+` for 2026 (up from `$600`) and **`$2,100+` for 2027 (IRS Rev. Proc. 2026-35 §3.52)**, **but self-employment tax still triggers at `$400` of net Schedule SE earnings (`92.35% × Schedule C profit`)**.
 
 ---
 
@@ -75,7 +75,7 @@ Open Chrome DevTools → Network tab → turn on **Offline** mode → run a calc
 
 ## Verify Everything Yourself (Open-Source Test Suite)
 
-All 5 benchmarks above are automated in our MIT-licensed Node test suite (`8/8` passing assertions):
+All 5 benchmarks above (plus 2027 `$2,100` threshold, Notice 2027-2 `$0.765/mi`, Schedule SE `$400` Line 4a boundary, and Rev. Proc. 2026-35 precision checks) are automated in our MIT-licensed Node test suite (`12/12` passing assertions):
 - **GitHub Repository**: [`kverona-ai/us-1099-tax-parameters-2026-2027`](https://github.com/kverona-ai/us-1099-tax-parameters-2026-2027)
 - **Permanent Academic Archive**: [Zenodo DOI `10.5281/zenodo.25655740`](https://doi.org/10.5281/zenodo.25655740)
 - **Hugging Face Dataset**: [`willzero200/us-1099-tax-parameters-2026-2027`](https://huggingface.co/datasets/willzero200/us-1099-tax-parameters-2026-2027)
