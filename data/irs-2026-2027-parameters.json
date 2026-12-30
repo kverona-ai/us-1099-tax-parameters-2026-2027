@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.3",
+  "schema_version": "1.0.4",
   "published_date": "2026-12-30",
   "publisher": "kverona LLC (https://1099stub.com/)",
   "license": "MIT",
@@ -33,7 +33,8 @@
     "irc_section": "224",
     "effective_tax_years": [2025, 2026, 2027, 2028],
     "annual_max_deduction_per_return": 25000,
-    "capped_at_schedule_c_net_profit_for_1099": true,
+    "capped_at_net_business_income_after_allocable_se_deductions": true,
+    "allocable_se_deductions_note": "Per IRC §224(c) and IRS Schedule 1-A Part II instructions, 1099 tip deduction ceiling = Schedule C net profit minus deductible 50% of Schedule SE tax, allocable self-employed health insurance (§162(l)), and allocable self-employed retirement contributions.",
     "mfs_disqualified": true,
     "magi_phaseout_thresholds": {
       "single": 150000,

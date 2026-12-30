@@ -171,3 +171,12 @@ test('2027 IRS Rev. Proc. 2026-35 exact brackets & QBI thresholds (HOH 35% $661,
   assert.equal(y27.federal_brackets.hoh[5][0], 661350);
   assert.equal(y27.federal_brackets.mfs[4][0], 264550);
 });
+
+test('2026 Schedule 1-A Part II / IRC §224(c) caps 1099 tips at Schedule C net profit minus 50% SE tax & allocable SE health/retirement', () => {
+  const r = calculateSchedule1ATips({
+    mode: '1099', filing: 'single', gross: 25000, qualifiedTips: 18000, expenses: 10000, allocableSeDeductions: 2000
+  });
+  assert.equal(r.netProfit, 15000.00);
+  assert.equal(r.netIncomeCeiling, 11940.28); // $15,000 - $1,059.72 (50% SE tax) - $2,000 (health ins)
+  assert.equal(r.eligibleTipDeduction, 11940.28);
+});

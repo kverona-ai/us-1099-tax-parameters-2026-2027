@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/kverona-ai/us-1099-tax-parameters-2026-2027"
 url: "https://1099stub.com/"
 license: MIT
-version: "1.0.3"
+version: "1.0.4"
 date-released: "2026-12-30"
 keywords:
   - us-tax

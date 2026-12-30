@@ -129,6 +129,7 @@ export function calculateSchedule1ATips({
   milesH1 = 0,
   milesH2 = 0,
   w2Wages = 0,
+  allocableSeDeductions = 0,
   otherIncome = 0,
   useQbi = true
 } = {}) {
@@ -150,18 +151,20 @@ export function calculateSchedule1ATips({
   const addlMed = mode === 'w2' ? 0 : Math.max(0, (w2Wages + seBase) - addlThresh) * seRules.additional_medicare_rate;
   const seTotal = oasdi + med + addlMed;
   const seDed = (oasdi + med) * 0.5;
+  const extraAllocDed = mode === 'w2' ? 0 : Math.max(0, allocableSeDeductions);
+  const netIncomeCeiling = mode === 'w2' ? gross : Math.max(0, netProfit - seDed - extraAllocDed);
 
-  const agi = mode === 'w2' ? (gross + otherIncome) : (netProfit + w2Wages - seDed);
+  const agi = mode === 'w2' ? (gross + otherIncome) : Math.max(0, netProfit + w2Wages - seDed - extraAllocDed);
   const isMfs = filing === 'mfs';
   const preNetCap = Math.min(tips, tipRules.annual_max_deduction_per_return);
-  const cappedTips = isMfs ? 0 : (mode === 'w2' ? preNetCap : Math.min(preNetCap, netProfit));
+  const cappedTips = isMfs ? 0 : (mode === 'w2' ? preNetCap : Math.min(preNetCap, netIncomeCeiling));
   const magiLimit = filing === 'mfj' ? tipRules.magi_phaseout_thresholds.mfj : tipRules.magi_phaseout_thresholds.single;
   const magiExcess = Math.max(0, agi - magiLimit);
   const phaseReduction = magiExcess > 0 ? Math.ceil(magiExcess / 1000) * tipRules.phaseout_reduction_per_1000_or_fraction : 0;
   const eligibleTipDeduction = isMfs ? 0 : Math.max(0, cappedTips - phaseReduction);
 
   const stdDed = rules.standard_deduction[filing] ?? 16100;
-  const qbiBiz = Math.max(0, netProfit - seDed);
+  const qbiBiz = Math.max(0, netProfit - seDed - extraAllocDed);
   const calcQbi = (preQbi) => {
     if (mode === 'w2' || !useQbi || preQbi <= 0 || qbiBiz <= 0) return 0;
     const raw = Math.min(qbiBiz * 0.20, preQbi * 0.20);
@@ -194,6 +197,7 @@ export function calculateSchedule1ATips({
 
   return {
     netProfit: round2(netProfit),
+    netIncomeCeiling: round2(netIncomeCeiling),
     eligibleTipDeduction: round2(eligibleTipDeduction),
     qbiWithoutTips: round2(qbiNoTip),
     qbiWithTips: round2(qbiWithTip),
